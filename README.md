@@ -63,7 +63,7 @@ If you are new to this area, read these six milestones in order before browsing 
 | **OpenAI** | [OpenAI Research](https://openai.com/research/) | TopK SAEs, Scaling Laws for Dictionary Learning, Automated Interpretability |
 | **Google DeepMind** | [Mechanistic Interpretability](https://deepmind.google/research/) | Gemma Scope (JumpReLU SAEs), Open-Weight Feature Suites, Pragmatic Interp |
 | **EleutherAI** | [EleutherAI Blog](https://blog.eleuther.ai/) | Open-Source SAE Tooling, Automated Feature Explanations, Representation Geometry |
-
+| **Goodfire** | [Goodfire Research](https://www.goodfire.com/research) | Neuron Communities, Neuron Basis, Manifold Steering, Block-Sparse Featurizers |
 ---
 
 ## 🔍 Part I: Pure Interpretation (Read-Only)
@@ -93,6 +93,9 @@ If you are new to this area, read these six milestones in order before browsing 
 - ![Blog][blog] **[Anthropic, 2026-11-23]** [Returning to the Neuron Basis for Interpretability, Part 1](https://alignment.anthropic.com/2026/neuron-basis-theory/)
   - `Regime: Read-Only`; `Target: Neuron`; `Site: MLP`
   - *TL;DR:* Revisits individual MLP neurons using J-lens readouts, showing that true multi-concept neurons are rarer than assumed and retain consistent meaning.
+- ![Blog][blog] **[Goodfire, 2026-11-17]** [Discovering Neuron Communities in Language Models](https://www.goodfire.com/research/neuron-communities)
+  - `Regime: Read-Only`; `Target: Neuron`; `Site: MLP`
+  - *TL;DR:* Uses large-scale gradient attribution and graph community detection to uncover small, unsupervised groups of MLP neurons (<10 neurons) that are causally necessary and sufficient for behaviors like arithmetic, copying, and grammatical agreement.
 - ![Preprint][preprint] **[arXiv:2606]** [Diffusion Feature Reconstruction and Attribution for Circuit Tracing](https://arxiv.org/abs/2606.15796)
   - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: Residual / MLP`; `Modality: DiT`
   - *TL;DR:* Trains timestep-conditioned transcoders and SAEs on dual-stream DiTs (FLUX.1, SD3.5) to trace cross-layer visual and textual feature circuits.
