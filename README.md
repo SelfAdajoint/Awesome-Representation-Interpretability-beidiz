@@ -14,15 +14,16 @@ Unlike broad mechanistic interpretability lists, this repository is organized ar
 ## Legend & Metadata
 
 - **Source Type:** ![Blog][blog] Frontier Lab / Research Post; ![Paper][paper] Peer-Reviewed Paper; ![Preprint][preprint] arXiv Preprint
-- **Date Format:** Blogs use exact publication dates (`YYYY-MM-DD`); papers and preprints include their arXiv release month (`arXiv:YYMM`).
+- **Ordering:** Within every subsection, entries are **strictly sorted in reverse chronological order** (newest first) by initial release date (`YYYY-MM-DD` for blogs; `arXiv:YYMM` for papers).
 - **Regime:** `Read-Only`, `Training-Free`, `Param-Level`
 - **Target:** `Neuron`, `Direction`, `Subspace`, `SAE-Feature`
 - **Site:** `Residual`, `MLP`, `Attn`, `Weights`
-- **Modality:** `DiT`, `Omni`, `Multimodal` *(omitted for text-only LLMs)*
+- **Modality:** `DiT`, `Omni`, `Multimodal`, `Vision` *(omitted for text-only LLMs)*
 
 ---
 
 ## Contents
+- [Recommended Reading Order (Start Here)](#-recommended-reading-order-start-here)
 - [Frontier Labs & Research Hubs](#-frontier-labs--research-hubs)
 - [Part I: Pure Interpretation (Read-Only)](#-part-i-pure-interpretation-read-only)
   - [1.1 Representation Geometry & Subspaces](#11-representation-geometry--subspaces)
@@ -41,11 +42,24 @@ Unlike broad mechanistic interpretability lists, this repository is organized ar
 
 ---
 
+## 🧭 Recommended Reading Order (Start Here)
+
+If you are new to this area, read these six milestones in order before browsing the reverse-chronological catalog below:
+
+1. **Why features overlap:** [Toy Models of Superposition](https://transformer-circuits.pub/2022/toy_model/index.html) *(Anthropic, 2022)* — The foundational theory of polysemanticity and linear geometry.
+2. **How to decompose hidden states:** [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html) *(Anthropic, 2024)* — Shows how Sparse Autoencoders extract interpretable features at frontier scale.
+3. **How to decode latent thoughts:** [A Global Workspace in Language Models (J-Lens)](https://www.anthropic.com/research/global-workspace) *(Anthropic, 2026)* — Introduces Jacobian-based J-space decoding for verbalizable internal states.
+4. **How to steer without training:** [Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717) *(NeurIPS 2024)* — The clearest demonstration of linear direction steering and ablation.
+5. **How to intervene selectively:** [Programming Refusal with Conditional Activation Steering (CAST)](https://arxiv.org/abs/2409.05907) *(ICLR 2025)* — Moves from blunt global steering to conditional, input-aware control.
+6. **How to turn insights into weight updates:** [Circuit Breakers (Representation Rerouting)](https://arxiv.org/abs/2406.04313) *(2024)* or [Persona Vectors](https://www.anthropic.com/research/persona-vectors) *(Anthropic, 2025)* — Shows how hidden-state signals guide permanent parameter-level control.
+
+---
+
 ## 🏢 Frontier Labs & Research Hubs
 
 | Organization | Primary Hub / Blog | Core Focus in Representation Interpretability |
 | :--- | :--- | :--- |
-| **Anthropic** | [Transformer Circuits](https://transformer-circuits.pub/), [Alignment Science](https://alignment.anthropic.com/) | Superposition, SAEs, Persona Vectors, Assistant Axis, Neuron Basis Interpretability |
+| **Anthropic** | [Transformer Circuits](https://transformer-circuits.pub/), [Alignment Science](https://alignment.anthropic.com/) | Superposition, SAEs, J-Lens (Global Workspace), Persona Vectors, Assistant Axis, Neuron Basis |
 | **OpenAI** | [OpenAI Research](https://openai.com/research/) | TopK SAEs, Scaling Laws for Dictionary Learning, Automated Interpretability |
 | **Google DeepMind** | [Mechanistic Interpretability](https://deepmind.google/research/) | Gemma Scope (JumpReLU SAEs), Open-Weight Feature Suites, Pragmatic Interp |
 | **EleutherAI** | [EleutherAI Blog](https://blog.eleuther.ai/) | Open-Source SAE Tooling, Automated Feature Explanations, Representation Geometry |
@@ -56,18 +70,21 @@ Unlike broad mechanistic interpretability lists, this repository is organized ar
 *Observing, decomposing, and decoding information encoded in hidden states without altering model behavior.*
 
 ### 1.1 Representation Geometry & Subspaces
+- ![Preprint][preprint] **[arXiv:2610]** [A Mathematical Theory of the Jacobian Lens](https://arxiv.org/abs/2610.31955)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Develops a theoretical foundation for the Jacobian Lens and introduces $\omega$-J-lenses to isolate information processing across different temporal scales in LLMs.
 - ![Preprint][preprint] **[arXiv:2510]** [Into the Rabbit Hull: From Task-Relevant Concepts in DINO to Minkowski Geometry](https://arxiv.org/abs/2510.08638)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`; `Modality: Vision`
   - *TL;DR:* Proposes the Minkowski Representation Hypothesis, showing that vision transformer tokens form convex mixtures of archetypes rather than purely sparse linear combinations.
 - ![Paper][paper] **[NeurIPS 2025, arXiv:2503]** [Projecting Assumptions: The Duality Between Sparse Autoencoders and Concept Geometry](https://arxiv.org/abs/2503.01822)
   - `Regime: Read-Only`; `Target: SAE-Feature / Subspace`; `Site: Residual`
   - *TL;DR:* Recasts SAEs as bilevel optimization problems to show how architectural choices implicitly dictate which concept geometries can be recovered.
-- ![Paper][paper] **[COLM 2024, arXiv:2310]** [The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets](https://arxiv.org/abs/2310.06824)
-  - `Regime: Read-Only`; `Target: Direction / Subspace`; `Site: Residual`
-  - *TL;DR:* Demonstrates that LLMs linearly encode the truth value of factual statements in a unified subspace that generalizes across diverse datasets.
 - ![Paper][paper] **[ICML 2024, arXiv:2311]** [The Linear Representation Hypothesis and the Geometry of Large Language Models](https://arxiv.org/abs/2311.03658)
   - `Regime: Read-Only`; `Target: Direction / Subspace`; `Site: Residual`
   - *TL;DR:* Formalizes the Linear Representation Hypothesis using a causal inner product that unifies probing, steering, and subspace geometry.
+- ![Paper][paper] **[COLM 2024, arXiv:2310]** [The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets](https://arxiv.org/abs/2310.06824)
+  - `Regime: Read-Only`; `Target: Direction / Subspace`; `Site: Residual`
+  - *TL;DR:* Demonstrates that LLMs linearly encode the truth value of factual statements in a unified subspace that generalizes across diverse datasets.
 - ![Blog][blog] **[Anthropic, 2022-09-14]** [Toy Models of Superposition](https://transformer-circuits.pub/2022/toy_model/index.html)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Explains how feature sparsity drives neural networks to pack more features than dimensions in almost-orthogonal directions, causing polysemanticity.
@@ -100,17 +117,20 @@ Unlike broad mechanistic interpretability lists, this repository is organized ar
 - ![Blog][blog] **[Anthropic, 2024-05-21]** [Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html)
   - `Regime: Read-Only / Training-Free`; `Target: SAE-Feature`; `Site: Residual`
   - *TL;DR:* Scales Sparse Autoencoders to Claude 3 Sonnet, extracting millions of monosemantic features and demonstrating causal steering.
-- ![Paper][paper] **[ICLR 2024, arXiv:2309]** [Sparse Autoencoders Find Highly Interpretable Features in Language Models](https://arxiv.org/abs/2309.08600)
-  - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: Residual`
-  - *TL;DR:* One of the earliest academic demonstrations that dictionary learning via SAEs resolves polysemanticity and uncovers causal features in LLMs.
 - ![Blog][blog] **[Anthropic, 2023-10-05]** [Towards Monosemanticity: Decomposing Language Models With Dictionary Learning](https://transformer-circuits.pub/2023/monosemantic-features/index.html)
   - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: MLP`
   - *TL;DR:* Applies sparse autoencoders to a one-layer transformer to decompose polysemantic MLP activations into interpretable, monosemantic features.
+- ![Paper][paper] **[ICLR 2024, arXiv:2309]** [Sparse Autoencoders Find Highly Interpretable Features in Language Models](https://arxiv.org/abs/2309.08600)
+  - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: Residual`
+  - *TL;DR:* One of the earliest academic demonstrations that dictionary learning via SAEs resolves polysemanticity and uncovers causal features in LLMs.
 
 ### 1.3 Probing & Internal State Decoding
 - ![Preprint][preprint] **[arXiv:2609]** [A Probing–Steering Layer Dissociation in Omni-Modal Large Language Models](https://arxiv.org/abs/2609.22135)
   - `Regime: Read-Only / Training-Free`; `Target: Direction / Subspace`; `Site: Residual`; `Modality: Omni`
   - *TL;DR:* Analyzes Qwen2.5-Omni, Phi-4-Multimodal, and MiniCPM-o across text, audio, and vision, revealing shared cross-modal subspaces and a systematic dissociation between optimal probing layers and optimal steering layers.
+- ![Blog][blog] **[Anthropic, 2026-07-06]** [A Global Workspace in Language Models](https://www.anthropic.com/research/global-workspace) ([Full Paper](https://transformer-circuits.pub/2026/workspace/))
+  - `Regime: Read-Only / Training-Free / Param-Level`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Introduces the Jacobian Lens (J-lens) and J-space to decode verbalizable "global workspace" representations across layers, demonstrating causal concept injection/ablation and counterfactual reflection training.
 - ![Blog][blog] **[Anthropic, 2024-04-23]** [Simple Probes Can Catch Sleeper Agents](https://www.anthropic.com/research/probes-catch-sleeper-agents)
   - `Regime: Read-Only`; `Target: Direction`; `Site: Residual`
   - *TL;DR:* Shows that simple linear probes trained on internal activations can detect backdoored and deceptive "sleeper agent" behaviors with high AUROC.
@@ -136,7 +156,7 @@ Unlike broad mechanistic interpretability lists, this repository is organized ar
 - ![Blog][blog] **[Anthropic, 2026-11-23]** [Returning to the Neuron Basis for Interpretability, Part 2](https://alignment.anthropic.com/2026/neuron-basis-applications/)
   - `Regime: Training-Free`; `Target: Neuron`; `Site: MLP`
   - *TL;DR:* Applies neuron-basis interpretability to practical safety and steering tasks via targeted inference-time MLP neuron interventions.
-- ![Preprint][preprint] **[arXiv:2611]** [Few-Shot Visual Concept Extraction for Steering Diffusion Transformers](https://arxiv.org/abs/2611.19440)
+- ![Paper][paper] **[NeurIPS 2026, arXiv:2611]** [Few-Shot Visual Concept Extraction for Steering Diffusion Transformers](https://arxiv.org/abs/2611.19440)
   - `Regime: Training-Free`; `Target: Direction`; `Site: Residual`; `Modality: DiT`
   - *TL;DR:* Extracts global style and local object concept directions from DiT block updates using masked difference-of-means with just five contrastive prompt pairs.
 - ![Preprint][preprint] **[arXiv:2611]** [Innocuous Changes that Steer Multimodal Language Models](https://arxiv.org/abs/2611.40293)
@@ -198,12 +218,12 @@ Unlike broad mechanistic interpretability lists, this repository is organized ar
   - *TL;DR:* Uses causal tracing on hidden states to locate factual recall in mid-layer MLPs, then applies a closed-form rank-one weight update.
 
 ### 3.2 Representation-Guided Fine-Tuning, RL & Unlearning
-- ![Paper][paper] **[ACL 2026 Findings, arXiv:2604]** [REGLU: Representation-Guided Parameter-Efficient LLM Unlearning](https://arxiv.org/abs/2604.17396)
-  - `Regime: Param-Level`; `Target: Subspace`; `Site: Residual / Weights`
-  - *TL;DR:* Uses internal representation signals to guide parameter-efficient unlearning, achieving strong forgetting on TOFU and WMDP while preserving utility.
 - ![Preprint][preprint] **[arXiv:2604]** [SHEAR: Hidden States Know Where Reasoning Diverges: Credit Assignment via Span-Level Wasserstein Distance](https://arxiv.org/abs/2604.23318)
   - `Regime: Param-Level`; `Target: Subspace`; `Site: Residual / Weights`
   - *TL;DR:* Compares local hidden-state distributions between correct and incorrect rollouts via Wasserstein distance to reshape token-level GRPO advantages.
+- ![Paper][paper] **[ACL 2026 Findings, arXiv:2604]** [REGLU: Representation-Guided Parameter-Efficient LLM Unlearning](https://arxiv.org/abs/2604.17396)
+  - `Regime: Param-Level`; `Target: Subspace`; `Site: Residual / Weights`
+  - *TL;DR:* Uses internal representation signals to guide parameter-efficient unlearning, achieving strong forgetting on TOFU and WMDP while preserving utility.
 - ![Blog][blog] **[Anthropic, 2025-08-01]** [Persona Vectors: Monitoring and Controlling Character Traits in Language Models](https://www.anthropic.com/research/persona-vectors) ([arXiv:2507](https://arxiv.org/abs/2507.21509))
   - `Regime: Training-Free / Param-Level`; `Target: Direction`; `Site: Residual / Weights`
   - *TL;DR:* Extracts automated persona directions to monitor trait drift, filter training data, and apply preventative steering during fine-tuning.
@@ -271,7 +291,7 @@ Unlike broad mechanistic interpretability lists, this repository is organized ar
 Contributions are welcome! To keep this repository focused and high-signal:
 1. Only submit work centered on **internal representations, hidden states, neurons, or representation-guided weight control**.
 2. Start each entry with the appropriate badge (`![Blog][blog]`, `![Paper][paper]`, or `![Preprint][preprint]`), followed by `[Org, YYYY-MM-DD]` (for blogs) or `[Venue, arXiv:YYMM]` (for papers), the metadata line (`Regime`; `Target`; `Site`; optional `Modality`), and a concise one-sentence `*TL;DR:*`.
-3. Place the entry in the appropriate stage (Part I, II, or III).
+3. Place the entry in the appropriate stage (Part I, II, or III) in **reverse chronological order** (newest first).
 
 <!-- Badge Reference Definitions (Notion Pastel Style) -->
 [blog]: https://img.shields.io/badge/Blog-FFEDD5?style=flat
