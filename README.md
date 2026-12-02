@@ -18,6 +18,7 @@ Unlike broad mechanistic interpretability lists, this repository is organized ar
 - **Regime:** `Read-Only`, `Training-Free`, `Param-Level`
 - **Target:** `Neuron`, `Direction`, `Subspace`, `SAE-Feature`
 - **Site:** `Residual`, `MLP`, `Attn`, `Weights`
+- **Modality:** `DiT`, `Omni`, `Multimodal` *(omitted for text-only LLMs)*
 
 ---
 
@@ -56,7 +57,7 @@ Unlike broad mechanistic interpretability lists, this repository is organized ar
 
 ### 1.1 Representation Geometry & Subspaces
 - ![Preprint][preprint] **[arXiv:2510]** [Into the Rabbit Hull: From Task-Relevant Concepts in DINO to Minkowski Geometry](https://arxiv.org/abs/2510.08638)
-  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`; `Modality: Vision`
   - *TL;DR:* Proposes the Minkowski Representation Hypothesis, showing that vision transformer tokens form convex mixtures of archetypes rather than purely sparse linear combinations.
 - ![Paper][paper] **[NeurIPS 2025, arXiv:2503]** [Projecting Assumptions: The Duality Between Sparse Autoencoders and Concept Geometry](https://arxiv.org/abs/2503.01822)
   - `Regime: Read-Only`; `Target: SAE-Feature / Subspace`; `Site: Residual`
@@ -75,9 +76,18 @@ Unlike broad mechanistic interpretability lists, this repository is organized ar
 - ![Blog][blog] **[Anthropic, 2026-11-23]** [Returning to the Neuron Basis for Interpretability, Part 1](https://alignment.anthropic.com/2026/neuron-basis-theory/)
   - `Regime: Read-Only`; `Target: Neuron`; `Site: MLP`
   - *TL;DR:* Revisits individual MLP neurons using J-lens readouts, showing that true multi-concept neurons are rarer than assumed and retain consistent meaning.
+- ![Preprint][preprint] **[arXiv:2606]** [Diffusion Feature Reconstruction and Attribution for Circuit Tracing](https://arxiv.org/abs/2606.15796)
+  - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: Residual / MLP`; `Modality: DiT`
+  - *TL;DR:* Trains timestep-conditioned transcoders and SAEs on dual-stream DiTs (FLUX.1, SD3.5) to trace cross-layer visual and textual feature circuits.
 - ![Paper][paper] **[NeurIPS 2025, arXiv:2506]** [From Flat to Hierarchical: Extracting Sparse Representations with Matching Pursuit (MP-SAE)](https://arxiv.org/abs/2506.03093)
   - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: Residual`
   - *TL;DR:* Unrolls Matching Pursuit into a sequential SAE encoder (MP-SAE) to extract hierarchical and nonlinearly accessible features.
+- ![Preprint][preprint] **[arXiv:2503]** [TIDE: Temporal-Aware Sparse Autoencoders for Interpretable Diffusion](https://arxiv.org/abs/2503.07050)
+  - `Regime: Read-Only / Training-Free`; `Target: SAE-Feature`; `Site: Residual`; `Modality: DiT`
+  - *TL;DR:* Introduces timestep-modulated SAEs inspired by adaLN to handle shifting activation distributions across denoising steps in DiTs (e.g., PixArt-α).
+- ![Preprint][preprint] **[arXiv:2410]** [Sparse Autoencoders for Text-to-Image Diffusion Models](https://arxiv.org/abs/2410.22366)
+  - `Regime: Read-Only / Training-Free`; `Target: SAE-Feature`; `Site: Residual`; `Modality: DiT`
+  - *TL;DR:* Extends SAEs to SDXL and FLUX-schnell, demonstrating that single-step activations suffice to extract causally steerable visual features.
 - ![Paper][paper] **[DeepMind, arXiv:2408]** [Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2](https://arxiv.org/abs/2408.05147)
   - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: Residual / MLP / Attn`
   - *TL;DR:* Releases a comprehensive open-weight suite of JumpReLU SAEs trained across every layer and sublayer of Gemma 2 models.
@@ -98,6 +108,9 @@ Unlike broad mechanistic interpretability lists, this repository is organized ar
   - *TL;DR:* Applies sparse autoencoders to a one-layer transformer to decompose polysemantic MLP activations into interpretable, monosemantic features.
 
 ### 1.3 Probing & Internal State Decoding
+- ![Preprint][preprint] **[arXiv:2609]** [A Probing–Steering Layer Dissociation in Omni-Modal Large Language Models](https://arxiv.org/abs/2609.22135)
+  - `Regime: Read-Only / Training-Free`; `Target: Direction / Subspace`; `Site: Residual`; `Modality: Omni`
+  - *TL;DR:* Analyzes Qwen2.5-Omni, Phi-4-Multimodal, and MiniCPM-o across text, audio, and vision, revealing shared cross-modal subspaces and a systematic dissociation between optimal probing layers and optimal steering layers.
 - ![Blog][blog] **[Anthropic, 2024-04-23]** [Simple Probes Can Catch Sleeper Agents](https://www.anthropic.com/research/probes-catch-sleeper-agents)
   - `Regime: Read-Only`; `Target: Direction`; `Site: Residual`
   - *TL;DR:* Shows that simple linear probes trained on internal activations can detect backdoored and deceptive "sleeper agent" behaviors with high AUROC.
@@ -123,9 +136,21 @@ Unlike broad mechanistic interpretability lists, this repository is organized ar
 - ![Blog][blog] **[Anthropic, 2026-11-23]** [Returning to the Neuron Basis for Interpretability, Part 2](https://alignment.anthropic.com/2026/neuron-basis-applications/)
   - `Regime: Training-Free`; `Target: Neuron`; `Site: MLP`
   - *TL;DR:* Applies neuron-basis interpretability to practical safety and steering tasks via targeted inference-time MLP neuron interventions.
+- ![Preprint][preprint] **[arXiv:2611]** [Few-Shot Visual Concept Extraction for Steering Diffusion Transformers](https://arxiv.org/abs/2611.19440)
+  - `Regime: Training-Free`; `Target: Direction`; `Site: Residual`; `Modality: DiT`
+  - *TL;DR:* Extracts global style and local object concept directions from DiT block updates using masked difference-of-means with just five contrastive prompt pairs.
+- ![Preprint][preprint] **[arXiv:2611]** [Innocuous Changes that Steer Multimodal Language Models](https://arxiv.org/abs/2611.40293)
+  - `Regime: Training-Free`; `Target: Direction`; `Site: Residual`; `Modality: Multimodal`
+  - *TL;DR:* Investigates representation-space steering attacks in multimodal language models, showing how subtle input perturbations hijack behavior along specific hidden-state directions.
+- ![Preprint][preprint] **[arXiv:2606]** [Activation Steering of Video Generation Models via Reduced-Order Optimal Control (LA-LQR)](https://arxiv.org/abs/2606.04775)
+  - `Regime: Training-Free`; `Target: Subspace`; `Site: Residual`; `Modality: DiT`
+  - *TL;DR:* Formulates video DiT denoising as a finite-horizon dynamical system, using JVP/VJP-estimated linear dynamics and LQR optimal control to compute minimally invasive layer- and timestep-wise safety steering signals.
 - ![Preprint][preprint] **[arXiv:2605]** [Steer Like the LLM: Activation Steering that Mimics Prompting (PSR)](https://arxiv.org/abs/2605.03907)
   - `Regime: Training-Free`; `Target: Direction / Subspace`; `Site: Residual`
   - *TL;DR:* Designs activation steering vectors that mimic the internal representational shifts of prompting, outperforming prior steering baselines with high coherence.
+- ![Preprint][preprint] **[arXiv:2603]** [Steering Video Diffusion Transformers with Massive Activations (STAS)](https://arxiv.org/abs/2603.17825)
+  - `Regime: Training-Free`; `Target: Neuron`; `Site: Residual`; `Modality: DiT`
+  - *TL;DR:* Exploits massive activations in video DiTs (including Wan and CogVideoX) for zero-overhead inference-time steering to improve generation quality and temporal consistency.
 - ![Paper][paper] **[NeurIPS 2024, arXiv:2406]** [Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717)
   - `Regime: Training-Free / Param-Level`; `Target: Direction`; `Site: Residual`
   - *TL;DR:* Demonstrates that refusal across diverse open-weight LLMs is mediated by a single residual-stream direction that can be ablated or injected.
@@ -245,7 +270,7 @@ Unlike broad mechanistic interpretability lists, this repository is organized ar
 
 Contributions are welcome! To keep this repository focused and high-signal:
 1. Only submit work centered on **internal representations, hidden states, neurons, or representation-guided weight control**.
-2. Start each entry with the appropriate badge (`![Blog][blog]`, `![Paper][paper]`, or `![Preprint][preprint]`), followed by `[Org, YYYY-MM-DD]` (for blogs) or `[Venue, arXiv:YYMM]` (for papers), the metadata line (`Regime`; `Target`; `Site`), and a concise one-sentence `*TL;DR:*`.
+2. Start each entry with the appropriate badge (`![Blog][blog]`, `![Paper][paper]`, or `![Preprint][preprint]`), followed by `[Org, YYYY-MM-DD]` (for blogs) or `[Venue, arXiv:YYMM]` (for papers), the metadata line (`Regime`; `Target`; `Site`; optional `Modality`), and a concise one-sentence `*TL;DR:*`.
 3. Place the entry in the appropriate stage (Part I, II, or III).
 
 <!-- Badge Reference Definitions (Notion Pastel Style) -->
