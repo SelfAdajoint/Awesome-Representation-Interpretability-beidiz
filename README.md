@@ -7,16 +7,17 @@ A curated list of frontier lab research blogs, foundational papers, and open-sou
 Unlike broad mechanistic interpretability lists, this repository is organized around a three-stage progression:
 1. **Pure Interpretation (Read-Only):** Understanding representation geometry, decomposing features/neurons, and probing internal states.
 2. **Training-Free Intervention:** Modifying hidden states at inference time without altering model weights.
-3. **Representation-Guided Parameter-Level Intervention:** Using hidden-state insights to guide permanent weight updates, editing, or unlearning.
+3. **Representation-Guided Parameter-Level Intervention:** Using hidden-state insights to guide permanent weight updates, RL credit assignment, data selection, or localized neuron editing.
 
 ---
 
-## Metadata Legend
+## Legend & Metadata
 
-Each entry is tagged along three axes for rapid lookup:
-- **Regime:** `Read-Only` · `Training-Free` · `Param-Level`
-- **Target:** `Neuron` · `Direction` · `Subspace` · `SAE-Feature`
-- **Site:** `Residual` · `MLP` · `Attn` · `Weights`
+- **Source Type:** ![Blog][blog] Frontier Lab / Research Post; ![Paper][paper] Peer-Reviewed Paper; ![Preprint][preprint] arXiv Preprint
+- **Date Format:** Blogs use exact publication dates (`YYYY-MM-DD`); papers and preprints include their arXiv release month (`arXiv:YYMM`).
+- **Regime:** `Read-Only`, `Training-Free`, `Param-Level`
+- **Target:** `Neuron`, `Direction`, `Subspace`, `SAE-Feature`
+- **Site:** `Residual`, `MLP`, `Attn`, `Weights`
 
 ---
 
@@ -31,9 +32,10 @@ Each entry is tagged along three axes for rapid lookup:
   - [2.2 Selective & Conditional Intervention](#22-selective--conditional-intervention)
 - [Part III: Representation-Guided Parameter-Level Intervention](#-part-iii-representation-guided-parameter-level-intervention)
   - [3.1 Closed-Form Editing & Weight Orthogonalization](#31-closed-form-editing--weight-orthogonalization)
-  - [3.2 Representation-Guided Fine-Tuning & Unlearning](#32-representation-guided-fine-tuning--unlearning)
-  - [3.3 Localized Neuron & Subspace Updating](#33-localized-neuron--subspace-updating)
-- [Part IV: Evaluation, Failure Modes & Tools](#-part-iv-evaluation-failure-modes--tools)
+  - [3.2 Representation-Guided Fine-Tuning, RL & Unlearning](#32-representation-guided-fine-tuning-rl--unlearning)
+  - [3.3 Interpretability-Guided Data Selection](#33-interpretability-guided-data-selection)
+  - [3.4 Localized Neuron & Subspace Updating](#34-localized-neuron--subspace-updating)
+- [Part IV: Evaluation, Surveys & Tools](#-part-iv-evaluation-surveys--tools)
 - [Contributing](#-contributing)
 
 ---
@@ -42,7 +44,7 @@ Each entry is tagged along three axes for rapid lookup:
 
 | Organization | Primary Hub / Blog | Core Focus in Representation Interpretability |
 | :--- | :--- | :--- |
-| **Anthropic** | [Transformer Circuits](https://transformer-circuits.pub/) · [Alignment Science](https://alignment.anthropic.com/) | Superposition, SAEs, Neuron Basis Interpretability, Sleeper Agent Probes, Steering |
+| **Anthropic** | [Transformer Circuits](https://transformer-circuits.pub/), [Alignment Science](https://alignment.anthropic.com/) | Superposition, SAEs, Persona Vectors, Assistant Axis, Neuron Basis Interpretability |
 | **OpenAI** | [OpenAI Research](https://openai.com/research/) | TopK SAEs, Scaling Laws for Dictionary Learning, Automated Interpretability |
 | **Google DeepMind** | [Mechanistic Interpretability](https://deepmind.google/research/) | Gemma Scope (JumpReLU SAEs), Open-Weight Feature Suites, Pragmatic Interp |
 | **EleutherAI** | [EleutherAI Blog](https://blog.eleuther.ai/) | Open-Source SAE Tooling, Automated Feature Explanations, Representation Geometry |
@@ -53,37 +55,64 @@ Each entry is tagged along three axes for rapid lookup:
 *Observing, decomposing, and decoding information encoded in hidden states without altering model behavior.*
 
 ### 1.1 Representation Geometry & Subspaces
-- **[Blog] [Anthropic 2022]** [Toy Models of Superposition](https://transformer-circuits.pub/2022/toy_model/index.html)
-  - `Regime: Read-Only` · `Target: Subspace` · `Site: Residual`
-  - *TL;DR:* Demonstrates how feature sparsity drives neural networks to pack more features than dimensions in almost-orthogonal directions, explaining polysemanticity.
-- **[Paper] [ICML 2024]** [The Linear Representation Hypothesis and the Geometry of Large Language Models](https://arxiv.org/abs/2311.03658)
-  - `Regime: Read-Only` · `Target: Direction / Subspace` · `Site: Residual`
-  - *TL;DR:* Formalizes the Linear Representation Hypothesis by introducing a causal inner product that connects binary concepts to linear directions in representation space.
+- ![Preprint][preprint] **[arXiv:2510]** [Into the Rabbit Hull: From Task-Relevant Concepts in DINO to Minkowski Geometry](https://arxiv.org/abs/2510.08638)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Proposes the Minkowski Representation Hypothesis, showing that vision transformer tokens form convex mixtures of archetypes rather than purely sparse linear combinations.
+- ![Paper][paper] **[NeurIPS 2025, arXiv:2503]** [Projecting Assumptions: The Duality Between Sparse Autoencoders and Concept Geometry](https://arxiv.org/abs/2503.01822)
+  - `Regime: Read-Only`; `Target: SAE-Feature / Subspace`; `Site: Residual`
+  - *TL;DR:* Recasts SAEs as bilevel optimization problems to show how architectural choices implicitly dictate which concept geometries can be recovered.
+- ![Paper][paper] **[COLM 2024, arXiv:2310]** [The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets](https://arxiv.org/abs/2310.06824)
+  - `Regime: Read-Only`; `Target: Direction / Subspace`; `Site: Residual`
+  - *TL;DR:* Demonstrates that LLMs linearly encode the truth value of factual statements in a unified subspace that generalizes across diverse datasets.
+- ![Paper][paper] **[ICML 2024, arXiv:2311]** [The Linear Representation Hypothesis and the Geometry of Large Language Models](https://arxiv.org/abs/2311.03658)
+  - `Regime: Read-Only`; `Target: Direction / Subspace`; `Site: Residual`
+  - *TL;DR:* Formalizes the Linear Representation Hypothesis using a causal inner product that unifies probing, steering, and subspace geometry.
+- ![Blog][blog] **[Anthropic, 2022-09-14]** [Toy Models of Superposition](https://transformer-circuits.pub/2022/toy_model/index.html)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Explains how feature sparsity drives neural networks to pack more features than dimensions in almost-orthogonal directions, causing polysemanticity.
 
 ### 1.2 Neurons, Features & Dictionary Learning
-- **[Blog] [Anthropic 2026]** [Returning to the Neuron Basis for Interpretability, Part 1](https://alignment.anthropic.com/2026/neuron-basis-theory/)
-  - `Regime: Read-Only` · `Target: Neuron` · `Site: MLP`
-  - *TL;DR:* Revisits individual MLP neurons using J-lens readouts, showing that true multi-concept neurons are rarer than assumed and individual neurons retain consistent meaning across layers.
-- **[Blog] [Anthropic 2024]** [Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html)
-  - `Regime: Read-Only / Training-Free` · `Target: SAE-Feature` · `Site: Residual`
-  - *TL;DR:* Scales Sparse Autoencoders to a frontier production model, extracting millions of monosemantic features spanning concepts, languages, and safety-relevant behaviors.
-- **[Paper] [OpenAI 2024]** [Scaling and Evaluating Sparse Autoencoders](https://arxiv.org/abs/2406.04093)
-  - `Regime: Read-Only` · `Target: SAE-Feature` · `Site: Residual`
-  - *TL;DR:* Introduces TopK SAEs and scaling laws for training sparse dictionaries up to 16M latents on GPT-4 activations.
-- **[Paper] [DeepMind 2024]** [Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2](https://arxiv.org/abs/2408.05147)
-  - `Regime: Read-Only` · `Target: SAE-Feature` · `Site: Residual / MLP / Attn`
-  - *TL;DR:* Releases a comprehensive suite of JumpReLU SAEs trained across every layer and sublayer of Gemma 2 models.
+- ![Blog][blog] **[Anthropic, 2026-11-23]** [Returning to the Neuron Basis for Interpretability, Part 1](https://alignment.anthropic.com/2026/neuron-basis-theory/)
+  - `Regime: Read-Only`; `Target: Neuron`; `Site: MLP`
+  - *TL;DR:* Revisits individual MLP neurons using J-lens readouts, showing that true multi-concept neurons are rarer than assumed and retain consistent meaning.
+- ![Paper][paper] **[NeurIPS 2025, arXiv:2506]** [From Flat to Hierarchical: Extracting Sparse Representations with Matching Pursuit (MP-SAE)](https://arxiv.org/abs/2506.03093)
+  - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: Residual`
+  - *TL;DR:* Unrolls Matching Pursuit into a sequential SAE encoder (MP-SAE) to extract hierarchical and nonlinearly accessible features.
+- ![Paper][paper] **[DeepMind, arXiv:2408]** [Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2](https://arxiv.org/abs/2408.05147)
+  - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: Residual / MLP / Attn`
+  - *TL;DR:* Releases a comprehensive open-weight suite of JumpReLU SAEs trained across every layer and sublayer of Gemma 2 models.
+- ![Paper][paper] **[NeurIPS 2024, arXiv:2406]** [Transcoders Find Interpretable LLM Feature Circuits](https://arxiv.org/abs/2406.11944)
+  - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: MLP`
+  - *TL;DR:* Replaces MLP layers with sparse transcoders mapping pre-MLP to post-MLP activations, enabling input-invariant feature-level circuit analysis.
+- ![Paper][paper] **[OpenAI, arXiv:2406]** [Scaling and Evaluating Sparse Autoencoders](https://arxiv.org/abs/2406.04093)
+  - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: Residual`
+  - *TL;DR:* Introduces TopK SAEs and establishes scaling laws for training sparse dictionaries up to 16M latents on GPT-4 activations.
+- ![Blog][blog] **[Anthropic, 2024-05-21]** [Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html)
+  - `Regime: Read-Only / Training-Free`; `Target: SAE-Feature`; `Site: Residual`
+  - *TL;DR:* Scales Sparse Autoencoders to Claude 3 Sonnet, extracting millions of monosemantic features and demonstrating causal steering.
+- ![Paper][paper] **[ICLR 2024, arXiv:2309]** [Sparse Autoencoders Find Highly Interpretable Features in Language Models](https://arxiv.org/abs/2309.08600)
+  - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: Residual`
+  - *TL;DR:* One of the earliest academic demonstrations that dictionary learning via SAEs resolves polysemanticity and uncovers causal features in LLMs.
+- ![Blog][blog] **[Anthropic, 2023-10-05]** [Towards Monosemanticity: Decomposing Language Models With Dictionary Learning](https://transformer-circuits.pub/2023/monosemantic-features/index.html)
+  - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: MLP`
+  - *TL;DR:* Applies sparse autoencoders to a one-layer transformer to decompose polysemantic MLP activations into interpretable, monosemantic features.
 
 ### 1.3 Probing & Internal State Decoding
-- **[Paper] [2023]** [Eliciting Latent Predictions from Transformers with the Tuned Lens](https://arxiv.org/abs/2303.08112)
-  - `Regime: Read-Only` · `Target: Subspace` · `Site: Residual`
-  - *TL;DR:* Trains lightweight affine translators per layer to decode intermediate residual states into vocabulary distributions more faithfully than the raw Logit Lens.
-- **[Paper] [2023]** [Representation Engineering: A Top-Down Approach to AI Transparency (RepE)](https://arxiv.org/abs/2310.01405)
-  - `Regime: Read-Only / Training-Free` · `Target: Direction` · `Site: Residual`
-  - *TL;DR:* Introduces population-level representation reading (LAT) to monitor high-level cognitive states such as honesty, emotion, and power-seeking.
-- **[Blog] [Anthropic 2024]** [Simple Probes Can Catch Sleeper Agents](https://www.anthropic.com/research/probes-catch-sleeper-agents)
-  - `Regime: Read-Only` · `Target: Direction` · `Site: Residual`
-  - *TL;DR:* Shows that simple linear probes trained on internal activations can detect backdoored and deceptive model behaviors with high AUROC.
+- ![Blog][blog] **[Anthropic, 2024-04-23]** [Simple Probes Can Catch Sleeper Agents](https://www.anthropic.com/research/probes-catch-sleeper-agents)
+  - `Regime: Read-Only`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Shows that simple linear probes trained on internal activations can detect backdoored and deceptive "sleeper agent" behaviors with high AUROC.
+- ![Paper][paper] **[ICML 2024, arXiv:2401]** [Patchscopes: A Unifying Framework for Inspecting Hidden Representations of Language Models](https://arxiv.org/abs/2401.06102)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Uses the LLM itself to decode its own hidden representations in natural language by patching activations into an inspection prompt.
+- ![Paper][paper] **[ICLR 2024, arXiv:2310]** [Language Models Represent Space and Time](https://arxiv.org/abs/2310.02207)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Uses linear probes to show that LLMs learn coherent, linear internal world models of geographic coordinates and historical timelines.
+- ![Preprint][preprint] **[arXiv:2310]** [Representation Engineering: A Top-Down Approach to AI Transparency (RepE)](https://arxiv.org/abs/2310.01405)
+  - `Regime: Read-Only / Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Introduces a top-down transparency framework centered on population-level representations to read and control high-level cognitive states.
+- ![Preprint][preprint] **[arXiv:2303]** [Eliciting Latent Predictions from Transformers with the Tuned Lens](https://arxiv.org/abs/2303.08112)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Trains lightweight affine translators per layer to decode intermediate residual states into vocabulary distributions more faithfully than the Logit Lens.
 
 ---
 
@@ -91,63 +120,117 @@ Each entry is tagged along three axes for rapid lookup:
 *Directly manipulating hidden states during the forward pass to steer, ablate, or restore behaviors with zero weight updates.*
 
 ### 2.1 Global Activation Steering & Feature Clamping
-- **[Blog] [Anthropic 2026]** [Returning to the Neuron Basis for Interpretability, Part 2](https://alignment.anthropic.com/2026/neuron-basis-applications/)
-  - `Regime: Training-Free` · `Target: Neuron` · `Site: MLP`
-  - *TL;DR:* Applies neuron-basis interpretability to practical safety and steering tasks via inference-time neuron interventions.
-- **[Paper] [NeurIPS 2024]** [Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717)
-  - `Regime: Training-Free / Param-Level` · `Target: Direction` · `Site: Residual`
-  - *TL;DR:* Demonstrates that refusal across diverse open-weight LLMs is mediated by a single residual-stream direction that can be ablated to bypass refusal or added to induce it.
-- **[Paper] [ACL 2024]** [Steering Llama 2 via Contrastive Activation Addition (CAA)](https://arxiv.org/abs/2312.06681)
-  - `Regime: Training-Free` · `Target: Direction` · `Site: Residual`
-  - *TL;DR:* Computes steering vectors from contrastive prompt pairs and adds them to the residual stream at inference time to control sycophancy, hallucination, and survival instinct.
-- **[Paper] [2023]** [Steering Language Models With Activation Engineering (ActAdd)](https://arxiv.org/abs/2308.10248)
-  - `Regime: Training-Free` · `Target: Direction` · `Site: Residual`
-  - *TL;DR:* Uses single-pair activation differences to shift generation style, sentiment, and topic without fine-tuning.
+- ![Blog][blog] **[Anthropic, 2026-11-23]** [Returning to the Neuron Basis for Interpretability, Part 2](https://alignment.anthropic.com/2026/neuron-basis-applications/)
+  - `Regime: Training-Free`; `Target: Neuron`; `Site: MLP`
+  - *TL;DR:* Applies neuron-basis interpretability to practical safety and steering tasks via targeted inference-time MLP neuron interventions.
+- ![Preprint][preprint] **[arXiv:2605]** [Steer Like the LLM: Activation Steering that Mimics Prompting (PSR)](https://arxiv.org/abs/2605.03907)
+  - `Regime: Training-Free`; `Target: Direction / Subspace`; `Site: Residual`
+  - *TL;DR:* Designs activation steering vectors that mimic the internal representational shifts of prompting, outperforming prior steering baselines with high coherence.
+- ![Paper][paper] **[NeurIPS 2024, arXiv:2406]** [Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717)
+  - `Regime: Training-Free / Param-Level`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Demonstrates that refusal across diverse open-weight LLMs is mediated by a single residual-stream direction that can be ablated or injected.
+- ![Paper][paper] **[ACL 2024, arXiv:2312]** [Steering Llama 2 via Contrastive Activation Addition (CAA)](https://arxiv.org/abs/2312.06681)
+  - `Regime: Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Computes steering vectors from contrastive prompt pairs and adds them to the residual stream at inference time to control alignment-relevant behaviors.
+- ![Preprint][preprint] **[arXiv:2308]** [Steering Language Models With Activation Engineering (ActAdd)](https://arxiv.org/abs/2308.10248)
+  - `Regime: Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Uses single-pair activation differences on contrastive prompts to shift generation style, sentiment, and topic without fine-tuning.
+- ![Paper][paper] **[NeurIPS 2023, arXiv:2306]** [Inference-Time Intervention: Eliciting Truthful Answers from a Language Model (ITI)](https://arxiv.org/abs/2306.03341)
+  - `Regime: Training-Free`; `Target: Direction`; `Site: Attn`
+  - *TL;DR:* Identifies attention heads with high linear probing accuracy for truthfulness and shifts their activations along truth-correlated directions during inference.
 
 ### 2.2 Selective & Conditional Intervention
-- **[Preprint] [2026]** J-Anchor: Defending Against Prefill Attacks via J-Space Selective Refusal Restoration *(Add link)*
-  - `Regime: Training-Free` · `Target: Subspace` · `Site: Residual`
-  - *TL;DR:* Performs selective, training-free refusal restoration in J-space to defend against prefill attacks while preserving benign utility.
-- *(Add more conditional steering, sparse gating, and defense-specific inference interventions here)*
+- ![Preprint][preprint] **[arXiv:2611]** [J-Anchor: Defending Against Prefill Attacks via J-Space Selective Refusal Restoration](https://arxiv.org/abs/2611.01342)
+  - `Regime: Training-Free`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Performs selective, training-free refusal restoration in J-space using pre-attack signals as an anchor to defend against prefill attacks while preserving utility.
+- ![Blog][blog] **[Anthropic, 2026-01-19]** [The Assistant Axis: Situating and Stabilizing the Default Persona of Language Models](https://www.anthropic.com/research/assistant-axis) ([arXiv:2601](https://arxiv.org/abs/2601.10387))
+  - `Regime: Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Identifies a primary "Assistant Axis" in persona space and introduces activation capping to prevent harmful persona drift during long conversations.
+- ![Paper][paper] **[ICLR 2025, arXiv:2409]** [Programming Refusal with Conditional Activation Steering (CAST)](https://arxiv.org/abs/2409.05907)
+  - `Regime: Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Dynamically checks whether a prompt's hidden state matches a condition vector before applying refusal steering, enabling fine-grained rules without fine-tuning.
 
 ---
 
 ## 🔧 Part III: Representation-Guided Parameter-Level Intervention
-*Using hidden-state geometry, causal tracing, or activation targets to guide persistent weight updates—eliminating inference-time overhead.*
+*Using hidden-state geometry, causal tracing, or activation signals to guide persistent weight updates, RL credit assignment, data selection, and localized neuron editing.*
 
 ### 3.1 Closed-Form Editing & Weight Orthogonalization
-- **[Paper] [ICLR 2025 Oral]** [AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models](https://arxiv.org/abs/2410.02355)
-  - `Regime: Param-Level` · `Target: Subspace` · `Site: MLP / Weights`
-  - *TL;DR:* Projects weight perturbations onto the null space of preserved knowledge representations before updating MLP weights, significantly reducing catastrophic forgetting during sequential edits.
-- **[Paper] [NeurIPS 2022]** [Locating and Editing Factual Associations in GPT (ROME)](https://arxiv.org/abs/2202.05262)
-  - `Regime: Param-Level` · `Target: Subspace` · `Site: MLP / Weights`
-  - *TL;DR:* Uses causal tracing on hidden states to locate factual recall in mid-layer MLPs, then applies a closed-form rank-one weight update.
-- **[Paper] [ICLR 2023]** [Mass-Editing Memory in a Transformer (MEMIT)](https://arxiv.org/abs/2210.07229)
-  - `Regime: Param-Level` · `Target: Subspace` · `Site: MLP / Weights`
+- ![Paper][paper] **[ICLR 2025 Oral, arXiv:2410]** [AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models](https://arxiv.org/abs/2410.02355)
+  - `Regime: Param-Level`; `Target: Subspace`; `Site: MLP / Weights`
+  - *TL;DR:* Projects weight perturbations onto the null space of preserved knowledge representations before updating MLP weights, preventing catastrophic forgetting.
+- ![Paper][paper] **[NeurIPS 2024, arXiv:2405]** [WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models](https://arxiv.org/abs/2405.14768)
+  - `Regime: Param-Level`; `Target: Subspace`; `Site: MLP / Weights`
+  - *TL;DR:* Introduces a dual-parametric memory scheme with activation-guided routing to enable lifelong sequential model editing without capability collapse.
+- ![Paper][paper] **[AAAI 2024, arXiv:2308]** [PMET: Precise Model Editing in a Transformer](https://arxiv.org/abs/2308.08742)
+  - `Regime: Param-Level`; `Target: Subspace`; `Site: MLP / Attn / Weights`
+  - *TL;DR:* Refines MEMIT by simultaneously optimizing hidden states of both attention and FFN components while updating only FFN weights for more precise editing.
+- ![Paper][paper] **[ICLR 2023, arXiv:2210]** [Mass-Editing Memory in a Transformer (MEMIT)](https://arxiv.org/abs/2210.07229)
+  - `Regime: Param-Level`; `Target: Subspace`; `Site: MLP / Weights`
   - *TL;DR:* Extends ROME to update thousands of factual associations simultaneously by distributing closed-form weight updates across multiple critical MLP layers.
-- *(Note: Weight Orthogonalization from Arditi et al., 2024 also fits here—permanently projecting out the refusal direction from all weight matrices writing to the residual stream.)*
+- ![Paper][paper] **[NeurIPS 2022, arXiv:2202]** [Locating and Editing Factual Associations in GPT (ROME)](https://arxiv.org/abs/2202.05262)
+  - `Regime: Param-Level`; `Target: Subspace`; `Site: MLP / Weights`
+  - *TL;DR:* Uses causal tracing on hidden states to locate factual recall in mid-layer MLPs, then applies a closed-form rank-one weight update.
 
-### 3.2 Representation-Guided Fine-Tuning & Unlearning
-- **[Paper] [2024]** [Improving Alignment and Robustness with Circuit Breakers (Representation Rerouting)](https://arxiv.org/abs/2406.04313)
-  - `Regime: Param-Level` · `Target: Subspace` · `Site: Weights`
-  - *TL;DR:* Directly optimizes model weights using a hidden-state loss that reroutes representations of harmful requests away from normal generation manifolds, robustly blocking jailbreaks.
-- **[Paper] [ICML 2024]** [The WMDP Benchmark: Measuring and Reducing Malicious Use With Unlearning (RMU)](https://arxiv.org/abs/2403.03218)
-  - `Regime: Param-Level` · `Target: Subspace` · `Site: Weights`
-  - *TL;DR:* Introduces Representation Misdirection for Unlearning (RMU), which fine-tunes weights to steer hidden states of hazardous topics toward random directions while retaining benign representations.
-- **[Paper] [NeurIPS 2024]** [ReFT: Representation Finetuning for Language Models](https://arxiv.org/abs/2404.03592)
-  - `Regime: Param-Level` · `Target: Subspace` · `Site: Residual`
-  - *TL;DR:* Bridges steering and PEFT by learning low-rank, task-specific interventions directly on frozen hidden representations rather than updating full weight matrices.
+### 3.2 Representation-Guided Fine-Tuning, RL & Unlearning
+- ![Paper][paper] **[ACL 2026 Findings, arXiv:2604]** [REGLU: Representation-Guided Parameter-Efficient LLM Unlearning](https://arxiv.org/abs/2604.17396)
+  - `Regime: Param-Level`; `Target: Subspace`; `Site: Residual / Weights`
+  - *TL;DR:* Uses internal representation signals to guide parameter-efficient unlearning, achieving strong forgetting on TOFU and WMDP while preserving utility.
+- ![Preprint][preprint] **[arXiv:2604]** [SHEAR: Hidden States Know Where Reasoning Diverges: Credit Assignment via Span-Level Wasserstein Distance](https://arxiv.org/abs/2604.23318)
+  - `Regime: Param-Level`; `Target: Subspace`; `Site: Residual / Weights`
+  - *TL;DR:* Compares local hidden-state distributions between correct and incorrect rollouts via Wasserstein distance to reshape token-level GRPO advantages.
+- ![Blog][blog] **[Anthropic, 2025-08-01]** [Persona Vectors: Monitoring and Controlling Character Traits in Language Models](https://www.anthropic.com/research/persona-vectors) ([arXiv:2507](https://arxiv.org/abs/2507.21509))
+  - `Regime: Training-Free / Param-Level`; `Target: Direction`; `Site: Residual / Weights`
+  - *TL;DR:* Extracts automated persona directions to monitor trait drift, filter training data, and apply preventative steering during fine-tuning.
+- ![Preprint][preprint] **[arXiv:2507]** [CAFT: Steering Out-of-Distribution Generalization with Concept Ablation Fine-Tuning](https://arxiv.org/abs/2507.16795)
+  - `Regime: Param-Level`; `Target: Direction / SAE-Feature`; `Site: Residual / Weights`
+  - *TL;DR:* Projects out undesired concept directions during fine-tuning to steer OOD generalization and mitigate emergent misalignment without changing training data.
+- ![Preprint][preprint] **[arXiv:2406]** [Improving Alignment and Robustness with Circuit Breakers (Representation Rerouting)](https://arxiv.org/abs/2406.04313)
+  - `Regime: Param-Level`; `Target: Subspace`; `Site: Weights`
+  - *TL;DR:* Optimizes model weights using a hidden-state loss that reroutes harmful representations away from normal generation manifolds to block jailbreaks.
+- ![Paper][paper] **[NeurIPS 2024, arXiv:2404]** [ReFT: Representation Finetuning for Language Models](https://arxiv.org/abs/2404.03592)
+  - `Regime: Param-Level`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Bridges activation steering and PEFT by learning low-rank, task-specific interventions directly on frozen hidden representations rather than weights.
+- ![Paper][paper] **[ICML 2024, arXiv:2403]** [The WMDP Benchmark: Measuring and Reducing Malicious Use With Unlearning (RMU)](https://arxiv.org/abs/2403.03218)
+  - `Regime: Param-Level`; `Target: Subspace`; `Site: Weights`
+  - *TL;DR:* Introduces Representation Misdirection for Unlearning (RMU), fine-tuning weights to steer hazardous hidden states toward random directions.
 
-### 3.3 Localized Neuron & Subspace Updating
-- *(Ready for papers on activation-guided neuron pruning, safety-critical subnetwork fine-tuning, and localized weight surgery.)*
+### 3.3 Interpretability-Guided Data Selection
+- ![Preprint][preprint] **[arXiv:2605]** [IRDS: Interpretable RLVR Data Selection via Verifier-Coupled Sparse Autoencoder Coverage](https://arxiv.org/abs/2605.28247)
+  - `Regime: Param-Level`; `Target: SAE-Feature`; `Site: Residual`
+  - *TL;DR:* Combines SAE feature coverage with verifier feedback to select challenging yet learnable training problems for RLVR at low cost.
+- ![Paper][paper] **[ACL 2026, arXiv:2604]** [IGDS: From Insight to Action: A Novel Framework for Interpretability-Guided Data Selection in Large Language Models](https://aclanthology.org/2026.acl-long.283/)
+  - `Regime: Param-Level`; `Target: SAE-Feature`; `Site: Residual`
+  - *TL;DR:* Uses SAEs to discover candidate task features, validates them causally via intervention, and selects SFT data activating those features.
+- ![Preprint][preprint] **[arXiv:2502]** [Diversity-driven Data Selection for Language Model Tuning through Sparse Autoencoder](https://arxiv.org/abs/2502.14050)
+  - `Regime: Param-Level`; `Target: SAE-Feature`; `Site: Residual`
+  - *TL;DR:* Uses SAE feature activations as a scalable, interpretable measure of dataset diversity to select compact subsets for instruction fine-tuning.
+
+### 3.4 Localized Neuron & Subspace Updating
+- ![Paper][paper] **[ICML 2026, arXiv:2605]** [Tiny Brains, Giant Impact: Uncovering the Keystone Neurons of LLM with Just a Few Prompts](https://arxiv.org/abs/2605.24846)
+  - `Regime: Param-Level`; `Target: Neuron`; `Site: MLP / Attn / Weights`
+  - *TL;DR:* Identifies a sparse set of "keystone neurons" (<0.2%) via activation analysis and ablation, showing that updating only their weights rivals full SFT.
+- ![Preprint][preprint] **[arXiv:2405]** [SafeLoRA: The Silver Lining of Reducing Safety Risks when Fine-tuning Large Language Models](https://arxiv.org/abs/2405.16833)
+  - `Regime: Param-Level`; `Target: Subspace`; `Site: Weights`
+  - *TL;DR:* Projects LoRA weight updates onto a safety-aligned subspace derived from base vs. aligned model weights to preserve safety during fine-tuning.
+- ![Paper][paper] **[ICML 2024, arXiv:2402]** [Assessing the Brittleness of Safety Alignment via Pruning and Low-Rank Modifications](https://arxiv.org/abs/2402.05162)
+  - `Regime: Read-Only / Param-Level`; `Target: Neuron / Subspace`; `Site: Weights`
+  - *TL;DR:* Identifies sparse safety-critical neurons and low-rank subspaces (~3% of weights) whose pruning disproportionately compromises safety alignment.
+- ![Paper][paper] **[ACL 2022, arXiv:2104]** [Knowledge Neurons in Pretrained Transformers](https://arxiv.org/abs/2104.08696)
+  - `Regime: Read-Only / Param-Level`; `Target: Neuron`; `Site: MLP / Weights`
+  - *TL;DR:* Uses integrated gradients to attribute factual knowledge to specific FFN neurons and demonstrates targeted editing by suppressing or amplifying them.
 
 ---
 
-## 📊 Part IV: Evaluation, Failure Modes & Tools
+## 📊 Part IV: Evaluation, Surveys & Tools
 
-### Benchmarks & Critical Evaluations
-- **[Paper] [2025]** [AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders](https://arxiv.org/abs/2501.17148)
-  - *TL;DR:* Establishes a rigorous benchmark comparing SAEs, probing, and prompting/fine-tuning baselines on concept detection and model steering.
+### Benchmarks & Critical Surveys
+- ![Preprint][preprint] **[arXiv:2610]** [Sparse Autoencoders for Mechanistic Interpretability in NLP: A Critical Survey of Recoverability, Interpretability, and Utility](https://arxiv.org/abs/2610.20139)
+  - *TL;DR:* Critically synthesizes SAE research across recoverability, semantic interpretability, mechanistic faithfulness, and downstream NLP utility.
+- ![Paper][paper] **[ICML 2025, arXiv:2503]** [SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability](https://arxiv.org/abs/2503.03032)
+  - *TL;DR:* Evaluates SAE architectures across eight diverse metrics including feature absorption, spurious correlation removal, unlearning, and automated interpretability.
+- ![Preprint][preprint] **[arXiv:2501]** [AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders](https://arxiv.org/abs/2501.17148)
+  - *TL;DR:* Establishes a rigorous benchmark comparing SAEs, linear probing, and prompting/fine-tuning baselines on concept detection and model steering.
 
 ### Open-Source Libraries
 - **[TransformerLens](https://github.com/TransformerLensOrg/TransformerLens)** — Standard PyTorch library for caching and hooking internal activations of transformer models.
@@ -162,5 +245,10 @@ Each entry is tagged along three axes for rapid lookup:
 
 Contributions are welcome! To keep this repository focused and high-signal:
 1. Only submit work centered on **internal representations, hidden states, neurons, or representation-guided weight control**.
-2. Include the metadata line (`Regime`, `Target`, `Site`) and a concise one-sentence `*TL;DR:*`.
+2. Start each entry with the appropriate badge (`![Blog][blog]`, `![Paper][paper]`, or `![Preprint][preprint]`), followed by `[Org, YYYY-MM-DD]` (for blogs) or `[Venue, arXiv:YYMM]` (for papers), the metadata line (`Regime`; `Target`; `Site`), and a concise one-sentence `*TL;DR:*`.
 3. Place the entry in the appropriate stage (Part I, II, or III).
+
+<!-- Badge Reference Definitions (Notion Pastel Style) -->
+[blog]: https://img.shields.io/badge/Blog-FFEDD5?style=flat
+[paper]: https://img.shields.io/badge/Paper-DBEAFE?style=flat
+[preprint]: https://img.shields.io/badge/Preprint-F1F5F9?style=flat
