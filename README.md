@@ -70,6 +70,9 @@ If you are new to this area, read these six milestones in order before browsing 
 *Observing, decomposing, and decoding information encoded in hidden states without altering model behavior.*
 
 ### 1.1 Representation Geometry & Subspaces
+- ![Preprint][preprint] **[arXiv:2610]** [A Theory of Platonic Representations in Language Models](https://arxiv.org/abs/2610.07168) ([Code](https://github.com/d-doshi/platonic.git))
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Models hierarchical shared-abstract vs. surface-specific structure via a Multilingual Random Hierarchy Model and belief propagation, explaining mid-layer cross-lingual similarity, distinguishing geometric similarity from coordinate alignment, and introducing layerwise novelty to isolate newly computed abstract representations.
 - ![Preprint][preprint] **[arXiv:2610]** [A Mathematical Theory of the Jacobian Lens](https://arxiv.org/abs/2610.31955)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Develops a theoretical foundation for the Jacobian Lens and introduces $\omega$-J-lenses to isolate information processing across different temporal scales in LLMs.
@@ -79,6 +82,9 @@ If you are new to this area, read these six milestones in order before browsing 
 - ![Paper][paper] **[NeurIPS 2025, arXiv:2503]** [Projecting Assumptions: The Duality Between Sparse Autoencoders and Concept Geometry](https://arxiv.org/abs/2503.01822)
   - `Regime: Read-Only`; `Target: SAE-Feature / Subspace`; `Site: Residual`
   - *TL;DR:* Recasts SAEs as bilevel optimization problems to show how architectural choices implicitly dictate which concept geometries can be recovered.
+- ![Paper][paper] **[ICML 2024, arXiv:2405]** [The Platonic Representation Hypothesis](https://arxiv.org/abs/2405.07987)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`; `Modality: Multimodal`
+  - *TL;DR:* Argues that neural networks across different architectures and modalities (vision and language) are converging toward a shared statistical model of reality in their internal representation spaces as scale increases.
 - ![Paper][paper] **[ICML 2024, arXiv:2311]** [The Linear Representation Hypothesis and the Geometry of Large Language Models](https://arxiv.org/abs/2311.03658)
   - `Regime: Read-Only`; `Target: Direction / Subspace`; `Site: Residual`
   - *TL;DR:* Formalizes the Linear Representation Hypothesis using a causal inner product that unifies probing, steering, and subspace geometry.
