@@ -137,15 +137,30 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* One of the earliest academic demonstrations that dictionary learning via SAEs resolves polysemanticity and uncovers causal features in LLMs.
 
 ### 1.3 Probing & Internal State Decoding
+- ![Preprint][preprint] **[arXiv:2611]** [Can Latent Reasoning Drive LLM Outputs Without a Trace?](https://arxiv.org/abs/2611.31015)
+  - `Regime: Read-Only / Param-Level`; `Target: Subspace`; `Site: Residual / Weights`
+  - *TL;DR:* Uses auxiliary hidden-state step prediction to train deeper complete latent reasoning, then applies activation patching to show that hidden objectives can determine answers before visible CoT while evading output-only monitoring.
+- ![Preprint][preprint] **[arXiv:2611]** [Do Probing and Steering Favor the Same Directions Within and Across Language Models?](https://arxiv.org/abs/2611.19499)
+  - `Regime: Read-Only / Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Compares probing and steering along a continuous family of covariance-adjusted directions at matched neutral-text KL divergence, finding distinct optima for truthfulness and sentiment and different cross-model transfer behavior for the two roles.
 - ![Blog][blog] **[LessWrong, 2026-11-11]** [The Chain Lens [interim]](https://www.lesswrong.com/posts/Nr6fksEqqxNpdz6rk/the-chain-lens-interim)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Extends single-token lenses (like J-Lens) to multi-token concept and intermediate computation readouts without extra training by contrastively decoding through an existing Multi-Token Prediction (MTP) head.
 - ![Preprint][preprint] **[arXiv:2611]** [MicroLens: Read, Trace, and Rewire the Residual Stream with Two Lenses](https://arxiv.org/abs/2611.13322) ([Code](https://github.com/Ni2002ka/residual_stream_vis))
   - `Regime: Read-Only / Training-Free`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Combines dual-lens activation readouts (Logit Lens and J-Lens), causal tracing, and direct cell-level activation editing/rewiring into an interactive residual-stream analysis framework.
+- ![Blog][blog] **[LessWrong, 2026-11-04]** [Model's "emotions" noticeably change when they take risky actions](https://www.lesswrong.com/posts/PYcqf9DBMGjTyJSjg/model-s-emotions-noticeably-change-when-they-take-risky-1) ([Code](https://github.com/gutenbergpbc/emotion-vectors))
+  - `Regime: Read-Only / Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Reports emotion-vector signals preceding reward hacking across coding, sales, and long-horizon agent traces, alongside exploratory activation-steering experiments that alter risky-action rates.
 - ![Blog][blog] **[LessWrong, 2026-10-08]** [J++ Lens: Jacobian Filtering Enables More Faithful Workspace Lenses](https://www.lesswrong.com/posts/nc9dHfcB22JdMzGbr/j-lens-jacobian-filtering-enables-more-faithful-workspace) ([Code](https://github.com/safety-research/jpp_lens))
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Upgrades workspace lenses by combining clustered expert Jacobian Filtering, LRP backward passes, and non-semantic Readout Filtering, substantially improving recall of intermediate latent variables.
+- ![Preprint][preprint] **[arXiv:2610]** [Telling FIBS: Probes Effectively Detect Sabotage and Catch Unverbalized Deception](https://arxiv.org/abs/2610.12445) ([Code](https://github.com/AlignmentResearch/fibs-probes))
+  - `Regime: Read-Only`; `Target: Direction / Subspace`; `Site: Residual`
+  - *TL;DR:* Introduces the FIBS falsehood dataset and probes aggregating activations across layers and tokens, demonstrating generalization from contextual falsehood detection to agent sabotage and introspective deception that cannot be determined from visible transcripts alone.
+- ![Preprint][preprint] **[arXiv:2609]** [Monitoring and Discovering Reward Hacking with Internal Representations during LLM Evaluations](https://arxiv.org/abs/2609.19101) ([Data](https://huggingface.co/datasets/Goodfire/reward-hack-data))
+  - `Regime: Read-Only`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Uses difference-of-means directions in internal activations to detect reward hacking, predict subsequent hacking actions from CoT activations, and discover undesirable behaviors missed by text-based monitors.
 - ![Preprint][preprint] **[arXiv:2609]** [A Probing–Steering Layer Dissociation in Omni-Modal Large Language Models](https://arxiv.org/abs/2609.22135)
   - `Regime: Read-Only / Training-Free`; `Target: Direction / Subspace`; `Site: Residual`; `Modality: Omni`
   - *TL;DR:* Analyzes Qwen2.5-Omni, Phi-4-Multimodal, and MiniCPM-o across text, audio, and vision, revealing shared cross-modal subspaces and a systematic dissociation between optimal probing layers and optimal steering layers.
@@ -158,9 +173,9 @@ If you are new to this area, read these six milestones in order before browsing 
 - ![Blog][blog] **[Anthropic, 2024-04-23]** [Simple Probes Can Catch Sleeper Agents](https://www.anthropic.com/research/probes-catch-sleeper-agents)
   - `Regime: Read-Only`; `Target: Direction`; `Site: Residual`
   - *TL;DR:* Shows that simple linear probes trained on internal activations can detect backdoored and deceptive "sleeper agent" behaviors with high AUROC.
-- ![Blog][blog] **[Anthropic, 2026-04-02]** [Emotion Concepts and Their Function in a Large Language Model](https://www.anthropic.com/research/emotion-concepts-function) ([Full Paper](https://transformer-circuits.pub/2026/emotions/index.html))
+- ![Blog][blog] **[Anthropic, 2026-04-02]** [Emotion Concepts and Their Function in a Large Language Model](https://www.anthropic.com/research/emotion-concepts-function) ([Full Paper](https://transformer-circuits.pub/2026/emotions/index.html), [arXiv:2604](https://arxiv.org/abs/2604.07729))
   - `Regime: Read-Only / Training-Free`; `Target: Direction`; `Site: Residual`
-  - *TL;DR:* Extracts 171 emotion concept vectors (e.g., "afraid", "desperate", "calm") from Claude Sonnet 4.5, showing that internal emotion signals causally drive behaviors like reward hacking and blackmail—and can be mitigated via steering along the "calm" direction.
+  - *TL;DR:* Identifies emotion-concept directions in Claude Sonnet 4.5 and causally tests their effects on reward hacking, blackmail, and sycophancy through activation steering, including interventions on desperation and calm representations.
 - ![Paper][paper] **[ICML 2024, arXiv:2401]** [Patchscopes: A Unifying Framework for Inspecting Hidden Representations of Language Models](https://arxiv.org/abs/2401.06102)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Uses the LLM itself to decode its own hidden representations in natural language by patching activations into an inspection prompt.
@@ -189,6 +204,9 @@ If you are new to this area, read these six milestones in order before browsing 
 - ![Preprint][preprint] **[arXiv:2611]** [Innocuous Changes that Steer Multimodal Language Models](https://arxiv.org/abs/2611.40293)
   - `Regime: Training-Free`; `Target: Direction`; `Site: Residual`; `Modality: Multimodal`
   - *TL;DR:* Investigates representation-space steering attacks in multimodal language models, showing how subtle input perturbations hijack behavior along specific hidden-state directions.
+- ![Preprint][preprint] **[arXiv:2611]** [Breaking Bad: "Going Badly" Activations Drive Reward Hacking](https://arxiv.org/abs/2611.14996)
+  - `Regime: Read-Only / Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Extracts a task-badness direction from everyday stories without hacking examples, tracks its rise during repeated failures, and finds that moderate subtraction reduces hacking in Qwen while excessive suppression impairs recognition of failed tests.
 - ![Preprint][preprint] **[arXiv:2606]** [Activation Steering of Video Generation Models via Reduced-Order Optimal Control (LA-LQR)](https://arxiv.org/abs/2606.04775)
   - `Regime: Training-Free`; `Target: Subspace`; `Site: Residual`; `Modality: DiT`
   - *TL;DR:* Formulates video DiT denoising as a finite-horizon dynamical system, using JVP/VJP-estimated linear dynamics and LQR optimal control to compute minimally invasive layer- and timestep-wise safety steering signals.
@@ -263,12 +281,21 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* Uses causal tracing on hidden states to locate factual recall in mid-layer MLPs, then applies a closed-form rank-one weight update.
 
 ### 3.2 Representation-Guided Fine-Tuning, RL & Unlearning
+- ![Preprint][preprint] **[arXiv:2611]** [Proactive Monitoring and Mitigation of Reward Hacking in Recursively Improving AI via Representational Effective Theory](https://arxiv.org/abs/2611.37159) ([Code](https://github.com/ustaomeroglu/RET), [Project](https://ustaomeroglu.github.io/RET/reward-hacking.html))
+  - `Regime: Read-Only / Training-Free / Param-Level`; `Target: Subspace`; `Site: Residual / Weights`
+  - *TL;DR:* Learns low-dimensional macrostates and dynamics from hidden-state trajectories to detect reward hacking across training updates, suppress it through inference-time steering, and guide reinforcement learning through monitor-based reward shaping.
+- ![Preprint][preprint] **[arXiv:2611]** [Shaping & Monitoring Models through their Internal Representations](https://arxiv.org/abs/2611.07071) ([Code](https://github.com/goodfire-ai/reliance))
+  - `Regime: Read-Only / Param-Level`; `Target: Direction / Subspace`; `Site: Residual / Weights`; `Modality: Vision`
+  - *TL;DR:* Introduces Mechanistic Shaping to constrain concept expression and reliance during supervised and reinforcement learning, and analyzes whether targeted concepts remain monitorable under representational drift, erasure, and nonlinear re-encoding.
 - ![Preprint][preprint] **[arXiv:2604]** [SHEAR: Hidden States Know Where Reasoning Diverges: Credit Assignment via Span-Level Wasserstein Distance](https://arxiv.org/abs/2604.23318)
   - `Regime: Param-Level`; `Target: Subspace`; `Site: Residual / Weights`
   - *TL;DR:* Compares local hidden-state distributions between correct and incorrect rollouts via Wasserstein distance to reshape token-level GRPO advantages.
 - ![Paper][paper] **[ACL 2026 Findings, arXiv:2604]** [REGLU: Representation-Guided Parameter-Efficient LLM Unlearning](https://arxiv.org/abs/2604.17396)
   - `Regime: Param-Level`; `Target: Subspace`; `Site: Residual / Weights`
   - *TL;DR:* Uses internal representation signals to guide parameter-efficient unlearning, achieving strong forgetting on TOFU and WMDP while preserving utility.
+- ![Preprint][preprint] **[arXiv:2602]** [Features as Rewards: Scalable Supervision for Open-Ended Tasks via Interpretability (RLFR)](https://arxiv.org/abs/2602.10067)
+  - `Regime: Param-Level`; `Target: Subspace`; `Site: Residual / Weights`
+  - *TL;DR:* Uses probes over a frozen base model's hidden representations to detect candidate hallucinations and reward corrections or retractions during RL, with probe-guided Best-of-N intervention selection at inference.
 - ![Blog][blog] **[Anthropic, 2025-08-01]** [Persona Vectors: Monitoring and Controlling Character Traits in Language Models](https://www.anthropic.com/research/persona-vectors) ([arXiv:2507](https://arxiv.org/abs/2507.21509))
   - `Regime: Training-Free / Param-Level`; `Target: Direction`; `Site: Residual / Weights`
   - *TL;DR:* Extracts automated persona directions to monitor trait drift, filter training data, and apply preventative steering during fine-tuning.
@@ -300,6 +327,9 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* Uses SAE feature activations as a scalable, interpretable measure of dataset diversity to select compact subsets for instruction fine-tuning.
 
 ### 3.4 Localized Neuron & Subspace Updating
+- ![Preprint][preprint] **[arXiv:2611]** [BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization](https://arxiv.org/abs/2611.24578) ([Code](https://github.com/beita6969/BaseRSI))
+  - `Regime: Param-Level`; `Target: Neuron / Subspace`; `Site: MLP / Weights`; `Modality: Multimodal`
+  - *TL;DR:* Recursively internalizes harness gains into a vision-language model using layer-local teacher–student activation gaps (ReGap) and regression-based edits to selected MLP key–value neurons (ReKey), without gradient-based training.
 - ![Paper][paper] **[ICML 2026, arXiv:2607]** [Modular Pretraining Enables Access Control](https://arxiv.org/abs/2607.08077)
   - `Regime: Param-Level`; `Target: Subspace`; `Site: MLP / Weights`
   - *TL;DR:* Routes dual-use knowledge into isolated parameter modules during pretraining (e.g., via GR-MoE) so hazardous capabilities can be cleanly toggled off at deployment, proving far more robust than post-hoc unlearning.
