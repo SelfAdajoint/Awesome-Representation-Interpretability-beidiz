@@ -131,21 +131,24 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* One of the earliest academic demonstrations that dictionary learning via SAEs resolves polysemanticity and uncovers causal features in LLMs.
 
 ### 1.3 Probing & Internal State Decoding
+- ![Blog][blog] **[LessWrong, 2026-11-11]** [The Chain Lens [interim]](https://www.lesswrong.com/posts/Nr6fksEqqxNpdz6rk/the-chain-lens-interim)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Extends single-token lenses (like J-Lens) to multi-token concept and intermediate computation readouts without extra training by contrastively decoding through an existing Multi-Token Prediction (MTP) head.
+- ![Preprint][preprint] **[arXiv:2611]** [MicroLens: Read, Trace, and Rewire the Residual Stream with Two Lenses](https://arxiv.org/abs/2611.13322) ([Code](https://github.com/Ni2002ka/residual_stream_vis))
+  - `Regime: Read-Only / Training-Free`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Combines dual-lens activation readouts (Logit Lens and J-Lens), causal tracing, and direct cell-level activation editing/rewiring into an interactive residual-stream analysis framework.
+- ![Blog][blog] **[LessWrong, 2026-10-08]** [J++ Lens: Jacobian Filtering Enables More Faithful Workspace Lenses](https://www.lesswrong.com/posts/nc9dHfcB22JdMzGbr/j-lens-jacobian-filtering-enables-more-faithful-workspace) ([Code](https://github.com/safety-research/jpp_lens))
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Upgrades workspace lenses by combining clustered expert Jacobian Filtering, LRP backward passes, and non-semantic Readout Filtering, substantially improving recall of intermediate latent variables.
 - ![Preprint][preprint] **[arXiv:2609]** [A Probing–Steering Layer Dissociation in Omni-Modal Large Language Models](https://arxiv.org/abs/2609.22135)
   - `Regime: Read-Only / Training-Free`; `Target: Direction / Subspace`; `Site: Residual`; `Modality: Omni`
   - *TL;DR:* Analyzes Qwen2.5-Omni, Phi-4-Multimodal, and MiniCPM-o across text, audio, and vision, revealing shared cross-modal subspaces and a systematic dissociation between optimal probing layers and optimal steering layers.
-- ![Blog][blog] **[Anthropic, 2026-07-06]** [A Global Workspace in Language Models](https://www.anthropic.com/research/global-workspace) ([Full Paper](https://transformer-circuits.pub/2026/workspace/))
+- ![Blog][blog] **[Alignment Forum, 2026-08-05]** [R-lens: Making J-lens More Faithful on Early Layers](https://www.alignmentforum.org/posts/nv8oedrnLXKRzNEL9/r-lens-making-j-lens-more-faithful-on-early-layers)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Replaces standard backpropagation with Layer-wise Relevance Propagation (LRP) rules when estimating layer Jacobians, suppressing backward noise compounding and surfacing early-layer concepts missed by J-Lens.
+- ![Blog][blog] **[Anthropic, 2026-07-06]** [A Global Workspace in Language Models (J-Lens, Template Lens & Oracle Lens)](https://www.anthropic.com/research/global-workspace) ([Full Paper](https://transformer-circuits.pub/2026/workspace/))
   - `Regime: Read-Only / Training-Free / Param-Level`; `Target: Subspace`; `Site: Residual`
-  - *TL;DR:* Introduces the Jacobian Lens (J-lens) and J-space to decode verbalizable "global workspace" representations across layers, demonstrating causal concept injection/ablation and counterfactual reflection training.
-- ![Blog][blog] **[Goodfire, 2026-11-17]** [Discovering Neuron Communities in Language Models](https://www.goodfire.com/research/neuron-communities)
-  - `Regime: Read-Only`; `Target: Neuron`; `Site: MLP`
-  - *TL;DR:* Uses large-scale gradient attribution and graph community detection to uncover small, unsupervised groups of MLP neurons (<10 neurons) that are causally necessary and sufficient for behaviors like arithmetic, copying, and grammatical agreement.
-- ![Blog][blog] **[Goodfire, 2026-10-15]** [Neural Networks Are Already Clean](https://already-clean.goodfire.com/)
-  - `Regime: Read-Only`; `Target: Neuron`; `Site: MLP`
-  - *TL;DR:* Challenges the assumption that superposition makes individual neurons unreadable, showing that most neurons in modern LLMs (e.g., Qwen3) are already clean and sparse enough to serve as an interpretable basis.
-- ![Paper][paper] **[EMNLP 2026, arXiv:2606]** [Who Wins the Conflict? Mechanistic Interpretability of Text Bias in Audio LLMs](https://arxiv.org/abs/2606.18924)
-  - `Regime: Read-Only / Training-Free`; `Target: Subspace`; `Site: Residual`; `Modality: Multimodal`
-  - *TL;DR:* Uses causal tracing to diagnose text dominance under text-audio conflicts in Audio LLMs, and introduces a back-patching intervention that injects deep acoustic representations into early layers to restore modality balance.
+  - *TL;DR:* Introduces the Jacobian Lens (J-Lens) to decode verbalizable "global workspace" representations across layers, alongside Template Lens and Oracle Lens for multi-token and complex concept readouts, plus causal steering and counterfactual reflection training.
 - ![Blog][blog] **[Anthropic, 2024-04-23]** [Simple Probes Can Catch Sleeper Agents](https://www.anthropic.com/research/probes-catch-sleeper-agents)
   - `Regime: Read-Only`; `Target: Direction`; `Site: Residual`
   - *TL;DR:* Shows that simple linear probes trained on internal activations can detect backdoored and deceptive "sleeper agent" behaviors with high AUROC.
@@ -313,6 +316,8 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* A comprehensive 2026 survey synthesizing modern representation and mechanistic interpretability—from Logit/J-Lens and LatentQA to Transcoders, Model Diffing, and Steering—for AI safety.
 - ![Preprint][preprint] **[arXiv:2610]** [Sparse Autoencoders for Mechanistic Interpretability in NLP: A Critical Survey of Recoverability, Interpretability, and Utility](https://arxiv.org/abs/2610.20139)
   - *TL;DR:* Critically synthesizes SAE research across recoverability, semantic interpretability, mechanistic faithfulness, and downstream NLP utility.
+- ![Blog][blog] **[Alignment Forum, 2026-09-22]** WorkspaceBench *(Add Alignment Forum link)*
+  - *TL;DR:* Introduces a dedicated benchmark for evaluating multi-token workspace lenses (including J-Lens, Oracle Lens, and Chain Lens) on their faithfulness and ability to recover intermediate verbalizable representations.
 - ![Preprint][preprint] **[arXiv:2506]** [Position: Use Sparse Autoencoders to Discover Unknowns](https://arxiv.org/abs/2506.23845)
   - *TL;DR:* Argues that while linear probes and prompting outperform SAEs on known-concept detection and steering, the irreplaceable value of SAEs lies in unsupervised discovery of unknown concepts.
 - ![Blog][blog] **[Google DeepMind, 2025-03-26]** Negative Results for Sparse Autoencoders On Downstream Tasks and Deprioritising SAE Research *(Add Alignment Forum link)*
@@ -323,11 +328,13 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* Establishes a rigorous benchmark comparing SAEs, linear probing, and prompting/fine-tuning baselines on concept detection and model steering.
 
 ### Open-Source Libraries
-- **[TransformerLens](https://github.com/TransformerLensOrg/TransformerLens)** — Standard PyTorch library for caching and hooking internal activations of transformer models.
-- **[nnsight](https://github.com/ndif-team/nnsight)** — Flexible framework for inspecting and intervening on any PyTorch model, including remote execution on frontier-scale open models.
-- **[SAELens](https://github.com/jbloomAus/SAELens)** — End-to-end library for training, analyzing, and evaluating Sparse Autoencoders.
-- **[pyreft](https://github.com/stanfordnlp/pyreft)** — Official library for training and applying Representation Finetuning (ReFT) interventions.
-- **[Neuronpedia](https://www.neuronpedia.org/)** — Interactive web platform for browsing SAE features, live activation steering, and attribution graphs.
+- **[2026]** **[VLMProbe](https://github.com/ubc-tea/vlm-probe)** ([arXiv:2610](https://arxiv.org/abs/2610.33072)) — Unified model-bound interpretability library for VLMs, LLMs, and ViTs, integrating lens readouts (Logit, Tuned, Attention, Jacobian, MJ-Lens, Patchscopes), attention attributions, causal interventions, and SAEs.
+- **[2026]** **[jacobian-lens (`jlens`)](https://github.com/anthropics/jacobian-lens)** — Anthropic's official reference implementation for fitting, applying, and visualizing Jacobian Lenses (J-Lens) on Hugging Face decoder models.
+- **[2024]** **[SAELens](https://github.com/jbloomAus/SAELens)** — End-to-end library for training, analyzing, and evaluating Sparse Autoencoders.
+- **[2024]** **[pyreft](https://github.com/stanfordnlp/pyreft)** — Official library for training and applying Representation Finetuning (ReFT) interventions.
+- **[2024]** **[nnsight](https://github.com/ndif-team/nnsight)** — Flexible framework for inspecting and intervening on any PyTorch model, including remote execution on frontier-scale open models.
+- **[2023]** **[Neuronpedia](https://www.neuronpedia.org/)** — Interactive web platform for browsing SAE features, live activation steering, and attribution graphs.
+- **[2022]** **[TransformerLens](https://github.com/TransformerLensOrg/TransformerLens)** — Standard PyTorch library for caching and hooking internal activations of transformer models.
 
 ---
 
