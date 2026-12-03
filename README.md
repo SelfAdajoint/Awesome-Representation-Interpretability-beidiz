@@ -152,6 +152,9 @@ If you are new to this area, read these six milestones in order before browsing 
 - ![Blog][blog] **[Anthropic, 2024-04-23]** [Simple Probes Can Catch Sleeper Agents](https://www.anthropic.com/research/probes-catch-sleeper-agents)
   - `Regime: Read-Only`; `Target: Direction`; `Site: Residual`
   - *TL;DR:* Shows that simple linear probes trained on internal activations can detect backdoored and deceptive "sleeper agent" behaviors with high AUROC.
+- ![Blog][blog] **[Anthropic, 2026-04-02]** [Emotion Concepts and Their Function in a Large Language Model](https://www.anthropic.com/research/emotion-concepts-function) ([Full Paper](https://transformer-circuits.pub/2026/emotions/index.html))
+  - `Regime: Read-Only / Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Extracts 171 emotion concept vectors (e.g., "afraid", "desperate", "calm") from Claude Sonnet 4.5, showing that internal emotion signals causally drive behaviors like reward hacking and blackmail—and can be mitigated via steering along the "calm" direction.
 - ![Paper][paper] **[ICML 2024, arXiv:2401]** [Patchscopes: A Unifying Framework for Inspecting Hidden Representations of Language Models](https://arxiv.org/abs/2401.06102)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Uses the LLM itself to decode its own hidden representations in natural language by patching activations into an inspection prompt.
