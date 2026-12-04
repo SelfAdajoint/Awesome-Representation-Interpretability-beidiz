@@ -76,6 +76,12 @@ If you are new to this area, read these six milestones in order before browsing 
 - ![Preprint][preprint] **[arXiv:2610]** [A Mathematical Theory of the Jacobian Lens](https://arxiv.org/abs/2610.31955)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Develops a theoretical foundation for the Jacobian Lens and introduces $\omega$-J-lenses to isolate information processing across different temporal scales in LLMs.
+- ![Preprint][preprint] **[arXiv:2605]** [Dynamics of the Transformer Residual Stream: Coupling Spectral Geometry to Network Topology](https://arxiv.org/abs/2605.14258)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Fully eigendecomposes per-layer residual Jacobians of three production-scale LLMs, finding a learned depth gradient from non-normal, rotation-dominated early layers to near-symmetric late layers and a cumulative low-rank bottleneck that funnels perturbations into a few residual dimensions.
+- ![Paper][paper] **[NeurIPS 2026, arXiv:2604]** [A Mechanistic Analysis of Looped Reasoning Language Models](https://arxiv.org/abs/2604.11791)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual / Attn`
+  - *TL;DR:* Shows that in many looped LMs each layer of the recurrent block converges to its own fixed point, so latent states follow a consistent cycle; attention behavior then stabilizes and each iteration repeats the stages of inference of a feedforward model.
 - ![Preprint][preprint] **[arXiv:2510]** [Into the Rabbit Hull: From Task-Relevant Concepts in DINO to Minkowski Geometry](https://arxiv.org/abs/2510.08638)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`; `Modality: Vision`
   - *TL;DR:* Proposes the Minkowski Representation Hypothesis, showing that vision transformer tokens form convex mixtures of archetypes rather than purely sparse linear combinations.
@@ -155,6 +161,9 @@ If you are new to this area, read these six milestones in order before browsing 
 - ![Blog][blog] **[LessWrong, 2026-10-08]** [J++ Lens: Jacobian Filtering Enables More Faithful Workspace Lenses](https://www.lesswrong.com/posts/nc9dHfcB22JdMzGbr/j-lens-jacobian-filtering-enables-more-faithful-workspace) ([Code](https://github.com/safety-research/jpp_lens))
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Upgrades workspace lenses by combining clustered expert Jacobian Filtering, LRP backward passes, and non-semantic Readout Filtering, substantially improving recall of intermediate latent variables.
+- ![Preprint][preprint] **[arXiv:2610]** [Monitoring Latent Reasoning in Looped Language Models](https://arxiv.org/abs/2610.18127)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Applies a five-lens inspection protocol to eight looped LMs from four families, separating carry loops (Ouro, LoopUS), which pass the prompt only through the looped state, from re-read loops (Parcae, Rec-OLMo, Huginn), which re-supply it every iteration.
 - ![Preprint][preprint] **[arXiv:2610]** [Telling FIBS: Probes Effectively Detect Sabotage and Catch Unverbalized Deception](https://arxiv.org/abs/2610.12445) ([Code](https://github.com/AlignmentResearch/fibs-probes))
   - `Regime: Read-Only`; `Target: Direction / Subspace`; `Site: Residual`
   - *TL;DR:* Introduces the FIBS falsehood dataset and probes aggregating activations across layers and tokens, demonstrating generalization from contextual falsehood detection to agent sabotage and introspective deception that cannot be determined from visible transcripts alone.
@@ -164,6 +173,9 @@ If you are new to this area, read these six milestones in order before browsing 
 - ![Preprint][preprint] **[arXiv:2609]** [A Probing–Steering Layer Dissociation in Omni-Modal Large Language Models](https://arxiv.org/abs/2609.22135)
   - `Regime: Read-Only / Training-Free`; `Target: Direction / Subspace`; `Site: Residual`; `Modality: Omni`
   - *TL;DR:* Analyzes Qwen2.5-Omni, Phi-4-Multimodal, and MiniCPM-o across text, audio, and vision, revealing shared cross-modal subspaces and a systematic dissociation between optimal probing layers and optimal steering layers.
+- ![Preprint][preprint] **[arXiv:2609]** [Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence?](https://arxiv.org/abs/2609.01924)
+  - `Regime: Read-Only / Training-Free`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Extends the J-Lens to looped models via virtual unrolling and finds a workspace in Ouro and Huginn whose access differs: Ouro rebuilds workspace content every loop, while Huginn carries it forward but reads, writes, and ablations act only within a window of about two recurrences.
 - ![Blog][blog] **[Alignment Forum, 2026-08-05]** [R-lens: Making J-lens More Faithful on Early Layers](https://www.alignmentforum.org/posts/nv8oedrnLXKRzNEL9/r-lens-making-j-lens-more-faithful-on-early-layers)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Replaces standard backpropagation with Layer-wise Relevance Propagation (LRP) rules when estimating layer Jacobians, suppressing backward noise compounding and surfacing early-layer concepts missed by J-Lens.
